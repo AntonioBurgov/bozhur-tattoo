@@ -1,0 +1,22 @@
+# Photo sources (Pexels licence, free to use)
+
+- assets/img/person-mila.webp: https://www.pexels.com/photo/7005727/
+- assets/img/person-stefan.webp: https://www.pexels.com/photo/3917697/
+- assets/img/person-vlado.webp: https://www.pexels.com/photo/6593406/
+- assets/img/visit-room.webp: https://www.pexels.com/photo/28991524/
+- assets/img/ch-consult.webp: https://www.pexels.com/photo/4125507/
+- assets/img/ch-draw.webp: https://www.pexels.com/photo/4123730/
+- assets/img/ch-stencil.webp: https://www.pexels.com/photo/7147768/
+- assets/img/ch-line.webp: https://www.pexels.com/photo/4123893/
+- assets/img/tool-cut.webp: https://www.pexels.com/photo/7147754/
+- assets/img/tool-sheets.webp: https://www.pexels.com/photo/7147753/
+- assets/img/tool-sun.webp: https://www.pexels.com/photo/12509429/
+- assets/img/tool-sketch.webp: https://www.pexels.com/photo/6593565/
+- assets/img/flash-1.webp: https://www.pexels.com/photo/6593545/
+- assets/img/flash-2.webp: https://www.pexels.com/photo/6593528/
+- assets/img/flash-3.webp: https://www.pexels.com/photo/6593561/
+- assets/img/flash-4.webp: https://www.pexels.com/photo/4123707/
+- assets/img/flash-5.webp: https://www.pexels.com/photo/6593537/
+- assets/img/flash-6.webp: https://www.pexels.com/photo/4123717/
+- assets/img/faq-room.webp: https://www.pexels.com/photo/6593369/
+- assets/img/care-healed.webp: https://www.pexels.com/photo/40444269/
