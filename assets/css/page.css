@@ -256,3 +256,13 @@ footer details { border-color: #ffffff2b; }
 #booking h2:focus, .who h2:focus { outline: 2px solid var(--p-accent); outline-offset: 6px; }
 .who h2:focus { outline-color: var(--rose); }
 @media (max-width: 600px) { :root[data-type="place"][data-type] h2 { font-size: clamp(34px, 10.4vw, 48px); } }
+
+/* No light band when the page is pulled past its top or its bottom: the bounce is off, and where a
+   browser bounces anyway it shows the hero's colour above and the footer's below */
+html { overscroll-behavior-y: none; background: linear-gradient(var(--sh-dark) 50%, var(--sh-dark) 50%); }
+body { overscroll-behavior-y: none; }
+
+/* The header slides away while you scroll down and comes back as soon as you scroll up */
+header.top { transition: translate 450ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease; }
+header.top.away { translate: 0 -100%; }
+@media (prefers-reduced-motion: reduce) { header.top { transition: none; } }

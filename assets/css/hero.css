@@ -16,6 +16,10 @@ main > #top.hero.is-static { height: 100svh; }
 .beats p { grid-area: 1 / 1; max-width: none; font: var(--sh-weight, 800) calc(clamp(78px, min(12vw, 18svh), 190px) * var(--sh-beat-scale, 1))/.88 var(--sh-display); letter-spacing: -.015em;
   opacity: 0; transform: translateY(12px); transition: opacity 200ms ease, transform 260ms var(--sh-out); }
 #top:not([data-beat="2"], [data-beat="3"], .is-static) .beats p:first-child, .is-static .beats p:last-child, [data-beat="2"] .beats p:nth-child(2), [data-beat="3"] .beats p:last-child { opacity: 1; transform: none; }
+/* the lines not on screen are hidden outright, not only see-through: the page's load-in animation fades in
+   every line of the hero, and without this all three would stand on top of each other while it runs */
+.beats p { visibility: hidden; transition-property: opacity, transform, visibility; transition-delay: 0s, 0s, 260ms; }
+#top:not([data-beat="2"], [data-beat="3"], .is-static) .beats p:first-child, .is-static .beats p:last-child, [data-beat="2"] .beats p:nth-child(2), [data-beat="3"] .beats p:last-child { visibility: visible; transition-delay: 0s; }
 .base { position: absolute; inset: auto 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-weight: 600; }
 .base a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .base [data-next-slot] { margin-left: auto; }

@@ -55,6 +55,18 @@
   addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
+  // The header slides away while you scroll down and comes back when you scroll up (as on elunex);
+  // it stays while its menu is open or something in it has the keyboard focus
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (Math.abs(y - lastY) < 6) return;
+    const busy = document.body.classList.contains('menu-open') || header.querySelector('.open, [aria-expanded="true"]') || header.querySelector(':focus-visible');
+    header.classList.toggle('away', y > lastY && y > 160 && !busy);
+    lastY = y;
+  }, { passive: true });
+  header.addEventListener('focusin', () => header.classList.remove('away'));
+
   // The menu marks the section on screen
   const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
     const a = links.querySelector(`a[href="#${e.target.id}"]`);
