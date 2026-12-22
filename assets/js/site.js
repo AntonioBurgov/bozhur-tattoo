@@ -42,6 +42,37 @@
     `<h3>${b.name}</h3><p class="role">${b.role}</p><p class="about">${ABOUT[b.id] || ''}</p>` +
     `<p class="days">${b.days.map((d) => DAYS[d]).join(', ')}</p><span class="go">Свободни часове<span class="at">&nbsp;при ${b.name}</span> <i class="arr"></i></span></a>`).join('');
 
+  // The path: one step open at a time, the ink runs along the stem up to it
+  const path = $('.path');
+  const steps = [...path.children];
+  const stacked = matchMedia('(max-width: 1100px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function openStep(i, move) {
+    const pick = steps[i].querySelector('.pick');
+    const before = pick.getBoundingClientRect().top;
+    steps.forEach((li, n) => {
+      li.classList.toggle('on', n === i);
+      li.classList.toggle('inked', n < i);
+      li.querySelector('.pick').setAttribute('aria-expanded', String(n === i));
+    });
+    if (!move || !stacked.matches) return;
+    scrollBy({ top: pick.getBoundingClientRect().top - before, behavior: 'instant' });
+    setTimeout(() => {   // on a phone: bring the opened step up if it runs below the screen
+      const r = steps[i].getBoundingClientRect();
+      if (r.bottom > innerHeight - 80 || r.top < 0) scrollBy({ top: r.top - 90, behavior: calm.matches ? 'instant' : 'smooth' });
+    }, 440);
+  }
+  path.querySelectorAll('.node path').forEach((p) => p.setAttribute('pathLength', '1'));
+  path.classList.add('live');
+  steps.forEach((li, i) => {
+    li.querySelector('.pick').addEventListener('click', () => openStep(i, true));
+    li.querySelector('.next')?.addEventListener('click', () => {
+      openStep(i + 1, true);
+      steps[i + 1].querySelector('.pick').focus({ preventScroll: true });
+    });
+  });
+  openStep(0);
+
   // Header: see-through over the video, solid on the page. Phone bar: between the hero and the calendar.
   const header = $('header');
   const booking = $('#booking');

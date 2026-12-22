@@ -22,14 +22,14 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/literata-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/system.css"><link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/moments/photo-chapters/moment.css"><link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
+<link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
 <link rel="stylesheet" href="assets/css/hero.css"><link rel="stylesheet" href="assets/css/booking.css"><link rel="stylesheet" href="assets/css/page.css">
 <script type="module" src="assets/system.js"></script><script type="module" src="assets/motion/motion.js"></script>
 </head>
 <body>
 <!-- deal: place · plaster-rose palette (warm skin-and-paper ground, deep rose accent: the peony in the video) · Literata over Golos Text
      (the dealt Figtree has no Cyrillic) · nav-cards · footer-visit · rhythm space · buttons arrow · mark leaf · offer strip · place wall ·
-     type moment address · moments photo-chapters (#steps) and word-highlight (#word) · hero: the client's scroll video (scroll-hero-site) -->
+     type moment address · moment word-highlight (#word) · #steps is a plain path of four steps · hero: the client's scroll video (scroll-hero-site) -->
 <header class="top"><div class="wrap rail">
   <a class="skip-link" href="#main">Към съдържанието</a>
   <a href="#top" class="brand" aria-label="Божур, начало"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 4-3 8-8 11Z"/><path d="M12 8v13"/></svg>Божур</a>
@@ -77,13 +77,25 @@
   <div id="people"></div>
 </div></section>
 
-<section data-moment="photo-chapters" id="steps" aria-labelledby="steps-h"><div class="wrap rail mo-ph">
-  <div class="mo-ph__head"><h2 id="steps-h">От идея до божур</h2><p>Четири срещи с един и същ човек. Първата е безплатна.</p></div>
-  <ol class="mo-ph__list">
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/ch-consult.webp" width="1600" height="900" alt="Татуист показва скица на таблет на клиент"></figure><h3>Консултацията</h3><p>Половин час в студиото. Носиш идеята, няколко снимки за пример и казваш къде ще е.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/ch-draw.webp" width="1600" height="900" alt="Ръце рисуват цветя в червено и черно върху малки листове"></figure><h3>Рисунката</h3><p>Татуистът я рисува за твоето тяло. Виждаш я преди сесията и я поправяме, докато легне.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/ch-stencil.webp" width="1600" height="900" alt="Ръце в черни ръкавици слагат шаблон върху кожата"></figure><h3>Шаблонът</h3><p>Денят започва с шаблона върху кожата. Гледаш се в огледалото и чак тогава казваш „да“.</p></li>
-    <li class="mo-ph__ch"><figure class="mo-ph__pic"><img loading="lazy" src="assets/img/ch-line.webp" width="1600" height="900" alt="Машинка изписва тънко червено цвете на рамото"></figure><h3>Линията</h3><p>Машината тръгва по шаблона. Почиваме, когато кажеш. Депозитът се приспада от цената.</p></li>
+<section class="block" id="steps" aria-labelledby="steps-h"><div class="wrap rail">
+  <div class="head"><h2 id="steps-h">От идея до <em>божур</em></h2><p>Четири стъпки с един и същ човек. Първата е безплатна.</p></div>
+  <ol class="path">
+    <li><p class="when">Безплатно</p><i class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></i>
+      <figure><img loading="lazy" src="assets/img/ch-consult.webp" width="1600" height="900" alt="Татуист показва скица на таблет на клиент"></figure>
+      <h3><button type="button" class="pick">Консултацията</button></h3>
+      <div class="more"><div><p>Половин час в студиото. Носиш идеята, няколко снимки за пример и казваш къде ще е.</p><button type="button" class="line next">Следва рисунката <i class="arr right"></i></button></div></div></li>
+    <li><p class="when">Преди сесията</p><i class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9M12 15c-4 0-6-2-6.500-6C9.500 9 12 11 12 15ZM12 12c0-4 2.500-6 6.500-6.500C18.500 9.500 16 12 12 12Z"/></svg></i>
+      <figure><img loading="lazy" src="assets/img/ch-draw.webp" width="1600" height="900" alt="Ръце рисуват цветя в червено и черно върху малки листове"></figure>
+      <h3><button type="button" class="pick">Рисунката</button></h3>
+      <div class="more"><div><p>Татуистът я рисува за твоето тяло. Виждаш я преди сесията и я поправяме, докато легне.</p><button type="button" class="line next">Следва шаблонът <i class="arr right"></i></button></div></div></li>
+    <li><p class="when">В деня</p><i class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-7M12 3c4 3 5.500 5.500 5.500 8a5.500 5.500 0 0 1-11 0C6.500 8.500 8 6 12 3ZM12 3v12"/></svg></i>
+      <figure><img loading="lazy" src="assets/img/ch-stencil.webp" width="1600" height="900" alt="Ръце в черни ръкавици слагат шаблон върху кожата"></figure>
+      <h3><button type="button" class="pick">Шаблонът</button></h3>
+      <div class="more"><div><p>Денят започва с шаблона върху кожата. Гледаш се в огледалото и чак тогава казваш „да“.</p><button type="button" class="line next">Следва линията <i class="arr right"></i></button></div></div></li>
+    <li><p class="when">След твоето „да“</p><i class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 4-3 8-8 11Z"/><path d="M12 8v13"/></svg></i>
+      <figure><img loading="lazy" src="assets/img/ch-line.webp" width="1600" height="900" alt="Машинка изписва тънко червено цвете на рамото"></figure>
+      <h3><button type="button" class="pick">Линията</button></h3>
+      <div class="more"><div><p>Машината тръгва по шаблона. Почиваме, когато кажеш. Депозитът се приспада от цената.</p><a class="cta" href="#booking">Запази консултация <i class="arr"></i></a></div></div></li>
   </ol>
 </div></section>
 
