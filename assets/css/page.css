@@ -226,6 +226,9 @@ footer { padding: 72px 0 32px; background: var(--sh-dark); color: var(--sh-light
 footer details { border-color: #ffffff2b; }
 #privacy summary { font: 500 16px/1.4 var(--font-text); min-height: 48px; }
 .credit { padding-top: 20px; font-size: 15px; color: #c9b9b6; }
+.credit a { position: relative; color: inherit; font-weight: 600; border: 0; text-decoration: underline; text-underline-offset: 4px; }
+.credit a::after { content: ""; position: absolute; inset: -14px -8px; }   /* a finger-sized target round a small word */
+@media (hover: hover) and (pointer: fine) { .credit a:hover { color: #fff; } }
 .dock { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -320,3 +323,21 @@ body { overscroll-behavior-y: none; }
 header.top { transition: translate 450ms cubic-bezier(.22, 1, .36, 1), background-color 200ms ease; }
 header.top.away { translate: 0 -100%; }
 @media (prefers-reduced-motion: reduce) { header.top { transition: none; } }
+
+/* Safari paints the strip behind the phone's clock with the header's own colour. Without one it takes a grey from the photo */
+@media (max-width: 1000px) {
+  header.top:not(.solid):not(:has(.open)) { background: linear-gradient(#2c232599, #2c232500); }
+  /* over the hero it hides by fading, so its colour stays there */
+  header.top.away:not(.solid) { translate: none; pointer-events: none; }
+  header.top > * { transition: opacity 250ms ease; }
+  header.top.away:not(.solid) > * { opacity: 0; }
+}
+
+/* These headings take focus by script, so a screen reader starts from them. Nobody can act on them: no ring */
+#booking h2:focus, .who h2:focus, #with .who h2:focus:not(:focus-visible) { outline: none !important; }
+.who .role { color: var(--rose); }
+@media (max-width: 600px) {
+  .scene::after { background: linear-gradient(#1d1416b8, transparent 26%, transparent 32%, #1d1416b3 52%, #1d1416e0 78%, #1d1416eb); }
+  .scene .sub { max-width: 30ch; }
+}
+.nb { white-space: nowrap; }
